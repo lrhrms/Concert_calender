@@ -4,7 +4,8 @@ Windows-App, die Veranstaltungen sammelt: von Programmseiten festgelegter Verans
 per Drag & Drop übergebener Links und eigenen Einträgen. Mehrere Nutzer synchronisieren über einen
 gemeinsamen Google-Drive-Ordner.
 
-**Download:** unter [Releases](../../releases) die Datei `Veranstaltungskalender.exe` herunterladen.
+**Download:** [Veranstaltungskalender.exe](download/Veranstaltungskalender.exe) öffnen → rechts oben auf **Download raw file** (Pfeil-Symbol) klicken.
+Direkter Link: https://github.com/lrhrms/Concert_calender/raw/main/download/Veranstaltungskalender.exe
 
 Bedienung und Einrichtung: siehe [ANLEITUNG.md](ANLEITUNG.md).
 
