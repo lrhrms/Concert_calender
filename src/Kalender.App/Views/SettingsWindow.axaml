@@ -1,0 +1,69 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="Kalender.App.Views.SettingsWindow"
+        Title="Einstellungen" Width="640" SizeToContent="Height" CanResize="False"
+        WindowStartupLocation="CenterOwner" Icon="/Assets/app.ico" Background="White">
+  <DockPanel Margin="24,20">
+    <StackPanel DockPanel.Dock="Bottom" Orientation="Horizontal" Spacing="8" HorizontalAlignment="Right" Margin="0,20,0,0">
+      <Button Content="Abbrechen" Click="Cancel_Click" IsCancel="True" />
+      <Button Classes="accent" Content="Speichern" Click="Save_Click" IsDefault="True" MinWidth="110" HorizontalContentAlignment="Center" />
+    </StackPanel>
+
+    <StackPanel Spacing="16">
+      <TextBlock Text="Einstellungen" FontSize="20" FontWeight="SemiBold" />
+
+      <StackPanel>
+        <TextBlock Classes="label" Text="DEIN NAME (SICHTBAR FÜR ANDERE NUTZER)" />
+        <TextBox x:Name="UserBox" Watermark="z. B. Anna" />
+      </StackPanel>
+
+      <StackPanel>
+        <TextBlock Classes="label" Text="SPEICHERORT (GEMEINSAMER ORDNER)" />
+        <Grid ColumnDefinitions="*,8,Auto,8,Auto">
+          <TextBox x:Name="FolderBox" />
+          <Button Grid.Column="2" Content="Ordner wählen …" Click="Browse_Click" />
+          <Button Grid.Column="4" Content="Google Drive" Click="Detect_Click" ToolTip.Tip="Google Drive für Desktop automatisch suchen" />
+        </Grid>
+        <TextBlock x:Name="FolderHint" Classes="hint" Margin="0,4,0,0" />
+      </StackPanel>
+
+      <Border Background="#EFF6FF" CornerRadius="10" Padding="14,12">
+        <StackPanel Spacing="6">
+          <TextBlock Text="Gemeinsam nutzen – so geht's" FontWeight="SemiBold" />
+          <TextBlock Classes="hint" FontSize="12.5" Foreground="#1E3A8A" Text="1. Auf jedem PC „Google Drive für Desktop“ installieren und anmelden." />
+          <TextBlock Classes="hint" FontSize="12.5" Foreground="#1E3A8A" Text="2. Eine Person gibt den Ordner „Veranstaltungskalender“ in Google Drive (drive.google.com) für die anderen frei – Berechtigung „Bearbeiter“." />
+          <TextBlock Classes="hint" FontSize="12.5" Foreground="#1E3A8A" Text="3. Die anderen öffnen „Für mich freigegeben“, Rechtsklick auf den Ordner → „Verknüpfung zu Google Drive hinzufügen“ → „Meine Ablage“." />
+          <TextBlock Classes="hint" FontSize="12.5" Foreground="#1E3A8A" Text="4. Hier über „Ordner wählen …“ diesen Ordner auswählen (G:\Meine Ablage\Veranstaltungskalender). Fertig – Änderungen erscheinen bei allen nach kurzer Zeit." />
+        </StackPanel>
+      </Border>
+
+      <StackPanel>
+        <TextBlock Classes="label" Text="VERANSTALTUNGSORTE AUTOMATISCH ABRUFEN" />
+        <ComboBox x:Name="RefreshBox" Width="260">
+          <ComboBoxItem Content="Nur von Hand" Tag="0" />
+          <ComboBoxItem Content="Jede Stunde" Tag="1" />
+          <ComboBoxItem Content="Alle 3 Stunden" Tag="3" />
+          <ComboBoxItem Content="Alle 6 Stunden" Tag="6" />
+          <ComboBoxItem Content="Alle 12 Stunden" Tag="12" />
+          <ComboBoxItem Content="Einmal täglich" Tag="24" />
+        </ComboBox>
+      </StackPanel>
+
+      <StackPanel>
+        <TextBlock Classes="label" Text="NUTZER IN DIESEM KALENDER" />
+        <TextBlock x:Name="PeopleText" TextWrapping="Wrap" />
+      </StackPanel>
+
+      <StackPanel>
+        <TextBlock Classes="label" Text="EXPORT" />
+        <StackPanel Orientation="Horizontal" Spacing="10">
+          <Button Content="Als Kalenderdatei (.ics) speichern …" Click="Export_Click" />
+          <TextBlock x:Name="ExportText" Classes="hint" VerticalAlignment="Center" />
+        </StackPanel>
+        <TextBlock Classes="hint" Margin="0,4,0,0" Text="Die Datei lässt sich in Outlook, Google Kalender oder auf dem Handy importieren." />
+      </StackPanel>
+
+      <TextBlock x:Name="ErrorText" Foreground="#B91C1C" IsVisible="False" TextWrapping="Wrap" />
+    </StackPanel>
+  </DockPanel>
+</Window>

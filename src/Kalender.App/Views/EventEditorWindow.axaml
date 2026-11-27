@@ -1,0 +1,72 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="Kalender.App.Views.EventEditorWindow"
+        Title="Termin" Width="540" SizeToContent="Height" CanResize="False"
+        WindowStartupLocation="CenterOwner" Icon="/Assets/app.ico" Background="White">
+  <DockPanel Margin="24,20">
+    <!-- Schaltflächen -->
+    <Grid DockPanel.Dock="Bottom" ColumnDefinitions="Auto,*,Auto" Margin="0,20,0,0">
+      <Button x:Name="DeleteButton" Classes="danger" Content="Löschen" Click="Delete_Click" />
+      <StackPanel Grid.Column="2" Orientation="Horizontal" Spacing="8">
+        <Button Content="Abbrechen" Click="Cancel_Click" IsCancel="True" />
+        <Button x:Name="SaveButton" Classes="accent" Content="Speichern" Click="Save_Click" IsDefault="True" MinWidth="110" HorizontalContentAlignment="Center" />
+      </StackPanel>
+    </Grid>
+
+    <StackPanel Spacing="14">
+      <StackPanel Spacing="2">
+        <TextBlock x:Name="Heading" Text="Neuer Termin" FontSize="20" FontWeight="SemiBold" />
+        <TextBlock x:Name="SourceText" Classes="hint" />
+      </StackPanel>
+
+      <Border x:Name="InfoBox" Background="#FFFBEB" BorderBrush="#FCD34D" BorderThickness="1" CornerRadius="8" Padding="12,8" IsVisible="False">
+        <TextBlock x:Name="InfoText" TextWrapping="Wrap" Foreground="#92400E" />
+      </Border>
+
+      <StackPanel>
+        <TextBlock Classes="label" Text="TITEL" />
+        <TextBox x:Name="TitleBox" Watermark="z. B. Konzert, Geburtstagsfeier …" />
+      </StackPanel>
+
+      <Grid ColumnDefinitions="*,12,Auto">
+        <StackPanel>
+          <TextBlock Classes="label" Text="DATUM" />
+          <CalendarDatePicker x:Name="DatePicker" HorizontalAlignment="Stretch" SelectedDateFormat="Custom" CustomDateFormatString="ddd, dd.MM.yyyy" FirstDayOfWeek="Monday" />
+        </StackPanel>
+        <CheckBox Grid.Column="2" x:Name="AllDayBox" Content="Ganztägig" VerticalAlignment="Bottom" Margin="0,0,0,4" IsCheckedChanged="AllDay_Changed" />
+      </Grid>
+
+      <Grid x:Name="TimeRow" ColumnDefinitions="*,12,*">
+        <StackPanel>
+          <TextBlock Classes="label" Text="BEGINN" />
+          <TextBox x:Name="StartBox" Watermark="hh:mm, z. B. 19:30" />
+        </StackPanel>
+        <StackPanel Grid.Column="2">
+          <TextBlock Classes="label" Text="ENDE (OPTIONAL)" />
+          <TextBox x:Name="EndBox" Watermark="hh:mm" />
+        </StackPanel>
+      </Grid>
+
+      <StackPanel>
+        <TextBlock Classes="label" Text="ORT" />
+        <TextBox x:Name="LocationBox" Watermark="z. B. Stadthalle, Musterstraße 1" />
+      </StackPanel>
+
+      <StackPanel>
+        <TextBlock Classes="label" Text="LINK ZUR VERANSTALTUNG" />
+        <Grid ColumnDefinitions="*,8,Auto">
+          <TextBox x:Name="UrlBox" Watermark="https://…" />
+          <Button Grid.Column="2" Content="Öffnen" Click="OpenUrl_Click" />
+        </Grid>
+      </StackPanel>
+
+      <StackPanel>
+        <TextBlock Classes="label" Text="NOTIZEN" />
+        <TextBox x:Name="NotesBox" AcceptsReturn="True" TextWrapping="Wrap" Height="80" Watermark="Tickets, Treffpunkt, wer kommt mit …" />
+      </StackPanel>
+
+      <TextBlock x:Name="ErrorText" Foreground="#B91C1C" IsVisible="False" TextWrapping="Wrap" />
+      <TextBlock x:Name="MetaText" Classes="hint" />
+    </StackPanel>
+  </DockPanel>
+</Window>

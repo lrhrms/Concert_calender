@@ -1,0 +1,61 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="Kalender.App.Views.VenueEditorWindow"
+        Title="Veranstaltungsort" Width="580" SizeToContent="Height" CanResize="False"
+        WindowStartupLocation="CenterOwner" Icon="/Assets/app.ico" Background="White">
+  <DockPanel Margin="24,20">
+    <StackPanel DockPanel.Dock="Bottom" Orientation="Horizontal" Spacing="8" HorizontalAlignment="Right" Margin="0,20,0,0">
+      <Button Content="Abbrechen" Click="Cancel_Click" IsCancel="True" />
+      <Button x:Name="SaveButton" Classes="accent" Content="Speichern" Click="Save_Click" IsDefault="True" MinWidth="110" HorizontalContentAlignment="Center" />
+    </StackPanel>
+
+    <StackPanel Spacing="14">
+      <StackPanel Spacing="2">
+        <TextBlock x:Name="Heading" Text="Veranstaltungsort hinzufügen" FontSize="20" FontWeight="SemiBold" />
+        <TextBlock Classes="hint" Text="Die App ruft die Programmseite regelmäßig ab und trägt neue Termine automatisch ein – für alle Nutzer des gemeinsamen Kalenders." />
+      </StackPanel>
+
+      <StackPanel>
+        <TextBlock Classes="label" Text="NAME" />
+        <TextBox x:Name="NameBox" Watermark="z. B. Stadthalle, Jazzclub, Theater …" />
+      </StackPanel>
+
+      <StackPanel>
+        <TextBlock Classes="label" Text="ADRESSE DER PROGRAMMSEITE" />
+        <Grid ColumnDefinitions="*,8,Auto">
+          <TextBox x:Name="UrlBox" Watermark="https://www.beispiel.de/programm" />
+          <Button Grid.Column="2" x:Name="TestButton" Content="Prüfen" Click="Test_Click" ToolTip.Tip="Seite jetzt abrufen und zeigen, welche Termine erkannt werden" />
+        </Grid>
+        <TextBlock Classes="hint" Margin="0,4,0,0" Text="Am besten die Seite mit der Terminübersicht (Programm, Spielplan, Kalender). Kalender-Links (.ics / webcal) funktionieren ebenfalls." />
+      </StackPanel>
+
+      <Border x:Name="ResultBox" Background="#F8FAFC" BorderBrush="{StaticResource Line}" BorderThickness="1" CornerRadius="8" Padding="12,10" IsVisible="False">
+        <StackPanel Spacing="6">
+          <StackPanel Orientation="Horizontal" Spacing="8">
+            <ProgressBar x:Name="TestProgress" IsIndeterminate="True" Width="60" MinWidth="60" Height="4" VerticalAlignment="Center" IsVisible="False" />
+            <TextBlock x:Name="ResultText" FontWeight="SemiBold" TextWrapping="Wrap" />
+          </StackPanel>
+          <ItemsControl x:Name="ResultList">
+            <ItemsControl.ItemTemplate>
+              <DataTemplate x:DataType="x:String">
+                <TextBlock Text="{Binding}" FontSize="12.5" Foreground="#334155" TextTrimming="CharacterEllipsis" />
+              </DataTemplate>
+            </ItemsControl.ItemTemplate>
+          </ItemsControl>
+        </StackPanel>
+      </Border>
+
+      <StackPanel>
+        <TextBlock Classes="label" Text="FARBE IM KALENDER" />
+        <ItemsControl x:Name="ColorList">
+          <ItemsControl.ItemsPanel>
+            <ItemsPanelTemplate><StackPanel Orientation="Horizontal" Spacing="8" /></ItemsPanelTemplate>
+          </ItemsControl.ItemsPanel>
+        </ItemsControl>
+      </StackPanel>
+
+      <CheckBox x:Name="EnabledBox" Content="Automatisch aktualisieren" IsChecked="True" />
+      <TextBlock x:Name="ErrorText" Foreground="#B91C1C" IsVisible="False" TextWrapping="Wrap" />
+    </StackPanel>
+  </DockPanel>
+</Window>
